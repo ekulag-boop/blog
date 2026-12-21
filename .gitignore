@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.venv/
+.blog_venv/
+.vscode/
+'@ | Out-File -FilePath .gitignore -Encoding utf8
