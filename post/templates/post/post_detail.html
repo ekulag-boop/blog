@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }}{% endblock title %}
+
+{% block content %}
+    <h2>{{ post.title }}</h2>
+    <p class="date">
+        Опубликовано {{ post.publish }}, автор: {{ post.author }}
+    </p>
+    <div class="post-body">
+        {{ post.body|linebreaks }}
+    </div>
+{% endblock content %}
+

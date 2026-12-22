@@ -2,7 +2,18 @@ from django.db import models
 from django.utils import timezone
 from django.conf import settings
 
+from django.urls import reverse
+
+
+class PublishedManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset()\
+            .filter(status=Post.Status.PUBLISHED)
+
 class Post(models.Model):
+
+    objects = models.Manager()
+    published = PublishedManager()
 
     class Status(models.TextChoices):
         DRAFT = ('DF', 'Draft')
@@ -33,5 +44,6 @@ class Post(models.Model):
     def __str__(self):
         return self.title
 
-
+    def get_absolute_url(self):
+        return reverse('post:post_detail', args=[self.id])
 
