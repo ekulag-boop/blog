@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Мои посты{% endblock title %}
+
+{% block content %}
+
+    <h2>Список постов</h2>
+    {% for post in post_list %}
+        <a href="{% url 'post:post_detail' post.id %}">
+            {{ post.title }}
+        </a>
+        <p class="meta">
+            Опубликовано: {{ post.publish }}, Автор: {{ post.author }}
+        </p>
+        {{ post.body|truncatewords:30|linebreaks }}  
+    {% endfor %}
+    
+{% endblock content %}
+
+
