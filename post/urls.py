@@ -5,6 +5,9 @@ app_name = 'post'
 
 urlpatterns = [
     path('', views.post_list, name='post_list'),
-    path('<int:post_id>/', views.post_detail, name='post_detail'),
+
+    path('<slug:post_slug>/<int:year>/<int:month>/<int:day>', 
+         views.post_detail, 
+         name='post_detail'),
 ]
 

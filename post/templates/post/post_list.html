@@ -6,7 +6,7 @@
 
     <h2>Список постов</h2>
     {% for post in posts %}
-        <a href="{% url 'post:post_detail' post.id %}">
+        <a href="{{ post.get_absolute_url }}">
             {{ post.title }}
         </a>
         <p class="meta">

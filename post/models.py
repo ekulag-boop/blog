@@ -20,7 +20,8 @@ class Post(models.Model):
         PUBLISHED = ('PB', 'Published')
 
     title = models.CharField(max_length=250)
-    slug = models.SlugField(max_length=250)
+    slug = models.SlugField(max_length=250,
+                            unique_for_date='created')
     body = models.TextField()
 
     publish = models.DateTimeField(default=timezone.now)
@@ -45,5 +46,8 @@ class Post(models.Model):
         return self.title
 
     def get_absolute_url(self):
-        return reverse('post:post_detail', args=[self.id])
+        return reverse('post:post_detail', args=[self.slug,
+                                                 self.created.year,
+                                                 self.created.month,
+                                                 self.created.day])
 
