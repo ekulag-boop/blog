@@ -127,3 +127,6 @@ MAILERS = {
     },
 }
 
+
+BLOG_XML_PATH = r'C:\django\blog\blog_posts.xml'
+
